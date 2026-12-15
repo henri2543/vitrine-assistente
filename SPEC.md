@@ -13,7 +13,7 @@ Demo pequena que responde perguntas usando só os documentos de uma pasta e diz 
 3. **Sem resposta nos documentos:** se nenhum termo da pergunta aparece em nenhum trecho, `responder` NÃO chama o modelo e devolve o texto "Não encontrei isso nos documentos." com fontes vazias.
 4. **Prompt:** a mensagem de sistema manda responder só com os trechos, citar o arquivo entre colchetes e dizer que não achou quando faltar. A mensagem do usuário traz cada trecho com o nome do arquivo e depois a pergunta.
 5. **Requisição:** `POST <base_url>/chat/completions`, JSON com `model`, `messages` e `temperature` 0. O cabeçalho `Authorization` só existe quando há chave.
-6. **Resposta:** `responder` devolve `(texto, fontes)`, com os arquivos de origem sem repetição, na ordem em que aparecem. Se a rede falhar, levanta `RuntimeError("Não consegui falar com o modelo em <base_url>")`, e a chave nunca aparece nessa mensagem.
+6. **Resposta:** `responder` devolve `(texto, fontes)`, com os arquivos de origem sem repetição, na ordem em que aparecem. Se o modelo responder só a frase de "não encontrei", as fontes vêm vazias. Se a rede falhar, levanta `RuntimeError("Não consegui falar com o modelo em <base_url>")`, e a chave nunca aparece nessa mensagem.
 7. **Linha de comando:** `python assistente_docs.py "pergunta" --docs pasta` imprime a resposta e depois `Fontes: a.md, b.md`. Lê `ASSISTENTE_BASE_URL` (padrão `http://127.0.0.1:8080/v1`), `ASSISTENTE_MODELO` (padrão `qwen4`) e `ASSISTENTE_API_KEY` (opcional).
 
 ## Interface que os testes usam

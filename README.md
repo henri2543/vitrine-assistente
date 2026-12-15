@@ -46,5 +46,5 @@ Se o terminal do Windows mostrar acentos errados, rode antes `$env:PYTHONUTF8 = 
 
 ## Testes / Tests
 ```powershell
-python -m pytest -q    # 12 testes, rodam sem rede e sem modelo / 12 tests, no network or model needed
+python -m pytest -q    # 16 testes, rodam sem rede e sem modelo / 16 tests, no network or model needed
 ```

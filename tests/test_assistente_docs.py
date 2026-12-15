@@ -127,3 +127,21 @@ def test_linha_de_comando(pasta, capsys, monkeypatch):  # 7
     assert usados["modelo"] == "qwen4"
     assert usados["auth"] == "Bearer K1"
     assert "K1" not in saida
+
+
+@pytest.mark.parametrize("resposta", [
+    "Não encontrei isso nos documentos.",
+    "**Não encontrei isso nos documentos.**",
+    '"Não encontrei isso nos documentos"',
+])
+def test_modelo_diz_que_nao_achou_sem_fontes(pasta, resposta):  # 6
+    _, fontes = ad.responder("prazo de validade", pasta, chamar=lambda req, base_url: resposta,
+                             base_url="http://x/v1", modelo="m", chave=None)
+    assert fontes == []
+
+
+def test_resposta_parcial_mantem_fontes(pasta):  # 6
+    _, fontes = ad.responder("prazo de entrega", pasta,
+                             chamar=lambda req, base_url: "São 5 dias [entrega.txt]. Não encontrei isso nos documentos.",
+                             base_url="http://x/v1", modelo="m", chave=None)
+    assert "entrega.txt" in fontes

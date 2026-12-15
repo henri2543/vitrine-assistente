@@ -92,6 +92,8 @@ def responder(pergunta: str, pasta, chamar, base_url: str, modelo: str, chave) -
         return NAO_ACHEI, []
     requisicao = montar_requisicao(base_url, modelo, montar_mensagens(pergunta, achados), chave)
     texto = chamar(requisicao, base_url)
+    if texto.strip(' *_"\n.') == NAO_ACHEI.rstrip("."):
+        return texto, []
     fontes = list(dict.fromkeys(t.arquivo for t in achados))
     return texto, fontes
 
