@@ -1,0 +1,7 @@
+Formas de pagamento da Casa Exemplo (loja fictícia)
+
+Aceitamos cartão de crédito em até 6 parcelas sem juros, Pix com 5% de desconto e boleto bancário.
+
+O boleto vence em 3 dias e o pedido só é separado depois da confirmação do pagamento.
+
+Não aceitamos cheque nem pagamento na entrega.
